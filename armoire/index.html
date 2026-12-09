@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armoires - Catalogue</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <header>
+        <h1>Catalogue photo</h1>
+        <nav aria-label="Catégories">
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="../lit/index.html">Lit</a></li>
+                <li><a href="../armoire/index.html" aria-current="page">Armoire</a></li>
+                <li><a href="../chaise/index.html">Chaise</a></li>
+            </ul>
+        </nav>
+        <button class="bouton-imprimer" type="button" onclick="window.print()">Imprimer</button>
+    </header>
+    <main>
+        <h2>Armoires</h2>
+        <div id="photos"></div>
+    </main>
+    <script src="../JS/main.js"></script>
+    <script src="../JS/photos-assets.js"></script>
+    <script>
+        const photos = window.photosParCategorie.armoire;
+        const conteneur = document.querySelector("#photos");
+
+        if (photos.length === 0) {
+            conteneur.textContent = "Ajoutez des photos dans le dossier armoire/assets.";
+        } else {
+            photos.forEach(({ src, alt }) => {
+                new Photo(`assets/${src}`, alt).afficher(conteneur);
+            });
+        }
+    </script>
+</body>
+</html>
